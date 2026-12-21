@@ -3,7 +3,7 @@
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#2e858c,#0c3845 70%);height:100dvh;display:grid;place-items:center;font-family:system-ui,sans-serif;overflow:hidden;color:#53331e}main{width:min(100vw,58.77dvh);aspect-ratio:553/941;position:relative;overflow:hidden;border-radius:min(3vw,24px);box-shadow:0 10px 60px #061d3290;user-select:none;-webkit-user-select:none;container-type:inline-size}canvas{width:100%;height:100%;display:block;touch-action:manipulation;cursor:pointer}button{cursor:pointer;border:0;font:800 3.8cqw system-ui;color:#73452d;touch-action:manipulation}#hud button{position:absolute;background:none;color:transparent;border-radius:50%;padding:0}button:focus-visible{outline:3px solid white}#hud button:active{background:#fff3}#note{position:absolute;left:50%;transform:translateX(-50%);background:#07444eee;color:#fff8e6;font-size:3.2cqw;font-weight:700;padding:.4cqw 3cqw;white-space:nowrap;border-radius:6cqw;top:9.65%;pointer-events:none;box-shadow:0 2px 7px #1234}#shade{position:absolute;inset:0;background:#00394280;display:flex;justify-content:center;align-items:center;backdrop-filter:blur(4px)}[hidden]{display:none!important}section{width:82%;text-align:center;background:linear-gradient(#fff9e8,#ffe6bb);padding:5cqw;border:4px solid #fff9dd;border-radius:7cqw;box-shadow:0 6px 0 #bf884f,0 16px 35px #00203460}h1{font-size:6cqw;margin:0}p{font-size:3.5cqw;line-height:1.75;margin:3cqw 0}section button,#again{background:linear-gradient(#fffef4,#ffdaa0);box-shadow:0 4px 0 #c58647;border:2px solid #fff;padding:2.1cqw 3cqw;margin:1.2cqw;border-radius:6cqw}#go,#again{color:white;background:linear-gradient(#38d4b1,#098a89);box-shadow:0 4px 0 #055d6d}#again{position:absolute;bottom:39%;left:50%;transform:translateX(-50%);white-space:nowrap}
 #intro{position:absolute;inset:0;background:#ffd7be;display:grid;place-items:center;animation:away .38s 1.15s forwards;z-index:4}#intro svg{width:65%;height:auto}@keyframes away{to{opacity:0;visibility:hidden}}@media(prefers-reduced-motion:reduce){#intro{display:none}}
 </style>
-<main><canvas width="1106" height="1882"></canvas><div id="hud"></div><div id="note" role="status"></div><button id="again" hidden></button><div id="shade" hidden><section><h1>소라게 해변</h1><p>4줄에서 고르면 다음 카드가 바로 올라와요.<br>사용 중인 카드는 수거가 끝나야 칸을 비워요.<br>◆ 파랑　★ 보라　✦ 주황　▲ 민트　♥ 산호　● 노랑<br>숫자만큼 테두리에 드러난 같은 색을 옮겨요.<br>남은 수량은 자동으로 다시 일해요. 고리 두 장은 함께 올라와야 해요.<br>Dottibu Studio</p><button id="audio">소리 꺼짐</button><button id="restart">처음부터</button><button id="go">계속</button></section></div><div id="intro"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 374 104" width="374" height="104" role="img" aria-label="Dottibu Studio">
+<main><canvas width="1106" height="1882"></canvas><div id="hud"></div><div id="note" role="status"></div><button id="again" hidden></button><div id="shade" hidden><section><h1>소라게 해변</h1><p>4줄에서 고르면 다음 카드가 바로 올라와요.<br>사용 중인 카드는 수거가 끝나야 칸을 비워요.<br>숫자만큼 테두리에 드러난 같은 색을 옮겨요.<br>남은 수량은 자동으로 다시 일해요. 고리 두 장은 함께 올라와야 해요.<br>Dottibu Studio</p><button id="audio">소리 꺼짐</button><button id="restart">처음부터</button><button id="go">계속</button></section></div><div id="intro"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 374 104" width="374" height="104" role="img" aria-label="Dottibu Studio">
 <g fill="#462542">
 <rect x="9" y="28" width="41" height="58" rx="20" transform="rotate(-15 29 53)" fill="#ff644e"/>
 <rect x="55" y="14" width="42" height="71" rx="21" transform="rotate(12 76 50)"/>
@@ -14,7 +14,7 @@
 </div></main>
 <script>
 const $=q=>document.querySelector(q),canvas=$('canvas'),g=canvas.getContext('2d'),art=new Image(),tau=Math.PI*2,{sin,cos,PI}=Math;
-const colors=['#ff6562','#ff9834','#ffda38','#35dab3','#6a96ff','#bd83fb'],names=['산호','귤','레몬','민트','바다','라일락'],symbols=['♥','✦','●','▲','◆','★']
+const colors=['#ff6562','#ff9834','#ffda38','#35dab3','#6a96ff','#bd83fb'],names=['산호','귤','레몬','민트','바다','라일락']
 g.scale(2,2)
 function surf(w,h,fn){let a=document.createElement('canvas');a.width=w;a.height=h;let c=a.getContext('2d');fn(c);return a}
 function box(c,x,y,w,h,r,f){c.fillStyle=f;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
@@ -265,7 +265,7 @@ function dock(){
    g.translate((83+t.origin*128-x-38)*r,60*r)
   }
   box(g,x,649,76,35,12,t?colors[t.i]:'#296577')
-  txt(t?t.n?symbols[t.i]+' '+t.n:'✓':'·',x+38,667,18,'white',t?'#543535':'#296577');g.restore()
+  txt(t?t.n?String(t.n):'✓':'·',x+38,667,18,'white',t?'#543535':'#296577');g.restore()
  }
  for(let j=0;j<4;j++){
   const x=24+j*128,q=lanes[j],t=q[0]
@@ -274,14 +274,14 @@ function dock(){
   box(g,x,694,119,64,18,hint===j?'#fff58b':'#ebfff9')
   box(g,x+4,698,111,56,14,colors[t.i])
   g.drawImage(icons[t.i],x+3,700,56,52)
-  txt(symbols[t.i]+t.n,x+84,726,20)
+  txt(String(t.n),x+84,726,20)
   if(t.partner!=null)badge(x+32,684,56,21,mate(t)<0?"∞ 잠금":"∞ 함께",12)
   for(let k=1;k<=2;k++){
    let v=q[k];if(!v)continue
    let a=x+(k-1)*60
    box(g,a,766,57,39,12,v.hidden?'#506884':colors[v.i])
    if(v.partner!=null)badge(a+10,757,38,16,'∞',14)
-   txt(v.hidden?'?':symbols[v.i]+v.n,a+28,786,17)
+   txt(v.hidden?'?':String(v.n),a+28,786,17)
   }
   g.restore()
  }
@@ -344,7 +344,7 @@ box(g,178,15,197,73,36,'#005d65df');box(g,180,17,193,67,34,'#08747a');txt((pictu
 box(g,445,20,100,57,24,'#075962');txt(coins,495,47,30,'#fffce4',null)
 g.save();g.translate(18,19);g.scale(.935,.935);const edge=new Set(exposed(grid).map(c=>c.x*H+c.y));g.save();g.beginPath();g.roundRect(33,145,487,487,46);g.clip()
 for(let x=0;x<N;x++){let a=grid[x];for(let y=0;y<a.length;y++){let b=a[y];if(b==null)continue;paintTile(b,x,y)
-if(edge.has(x*H+y)){if(lanes[hint]?.[0]?.i===b){g.strokeStyle='white';g.lineWidth=3;g.strokeRect(px(x)-12,py(y)-12,24,24)}txt(symbols[b],px(x),py(y)+1,13,'#fff','#56382b99')}}}
+if(edge.has(x*H+y)){if(lanes[hint]?.[0]?.i===b){g.strokeStyle='white';g.lineWidth=3;g.strokeRect(px(x)-12,py(y)-12,24,24)}}}}
 for(let u of units)if(u.hit>time)paintTile(u.i,u.x,u.y)
 g.restore()
 g.save();g.translate(276,652);g.scale(1.85,1.04);shell(0,0,false);g.restore()
