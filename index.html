@@ -1,0 +1,17 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dottibu Studio · 소라게 해변</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fffaf1;color:#462542;font:16px/1.7 system-ui,sans-serif;word-break:keep-all}main{max-width:1100px;margin:auto;padding:0 5%}nav,footer{display:flex;align-items:center;justify-content:space-between;padding:26px 0}nav img{width:150px}a{color:inherit;text-decoration:none;font-weight:750}article{background:#ffd7be;border-radius:36px;padding:7%;display:grid;grid-template-columns:1fr 42%;gap:5%;align-items:center}h1{font-size:clamp(36px,5vw,60px);line-height:1.16;letter-spacing:-.06em;margin:.4em 0}small,footer{font-size:12px;letter-spacing:.08em;font-weight:800}button,.play{background:#462542;color:white;padding:14px 23px;display:inline-block;border-radius:50px;border:0;font:bold 16px system-ui;cursor:pointer;margin-top:10px}button:hover,.play:hover{background:#843841}aside{display:grid;grid-template-columns:repeat(18,1fr);gap:2px;transform:rotate(5deg);background:#fffaf1;border:10px solid #fffaf1;border-radius:20px;overflow:hidden;box-shadow:0 12px #ff9f83}i{aspect-ratio:1;border-radius:25%;box-shadow:inset 0 -3px #0002,inset 0 2px #fff5}section{margin:65px 0;display:grid;grid-template-columns:1fr 1fr;gap:5%}h2{font-size:32px;letter-spacing:-.045em;margin:0}details{margin:12px 0}summary{cursor:pointer;font-weight:bold}form{background:white;border:1px solid #ebdcd5;padding:25px;border-radius:24px}select,textarea{display:block;width:100%;padding:12px;font:inherit;border-radius:12px;border:1px solid #d9d1d0;margin:6px 0 13px}output{display:block;font-weight:bold}footer{border-top:1px solid #ebdcd5}
+@media(max-width:700px){article,section{grid-template-columns:1fr;gap:25px}aside{width:78%;margin:12px auto 20px;grid-row:1}article{padding:8%}nav img{width:120px}}
+</style>
+<main><nav><img src="logo.svg" alt="Dottibu Studio"><a href="#help">고객지원 ↘</a></nav>
+<article><div><small>DOTTIBU STUDIO　/　GAME 01</small><h1>소라게 해변</h1><p>오늘은 귤냥이를 만나볼까요?<br>색을 골라 소라게를 보내면 그림이 한 조각씩 사라져요. 마지막 한 조각까지 천천히 즐겨보세요.</p><a class="play" href="game.html">바로 플레이　↗</a></div>
+<aside aria-label="귤냥이 픽셀 퍼즐"></aside></article>
+<section id="help"><div><small>PLAYER SUPPORT</small><h2>무엇이 궁금하세요?</h2>
+<details open><summary>소라게가 멈췄어요.</summary>그림의 위·아래·왼쪽·오른쪽 테두리에 같은 색이 드러나야 움직여요. 다른 색을 먼저 보내 길을 열어 주세요.</details>
+<details><summary>대기 칸이 꽉 찼어요.</summary>되돌리기를 눌러 한 수 전으로 돌아가세요. 일시정지 메뉴에서 같은 판을 다시 시작할 수도 있어요.</details>
+<details><summary>게임이 너무 빨라요.</summary>하단 배속 버튼으로 속도를 조절할 수 있어요. 마지막 수거는 자동으로 빨라져요.</details></div>
+<div><small>게임 안내</small><h2>색깔과 기호</h2>◆ 파랑　★ 보라　✦ 주황<br>♥ 산호　▲ 민트　● 노랑<p>한 줄에서 카드를 고르면 뒤의 카드가 올라와요. 먼저 보낸 카드가 일하는 중에도 빈칸이 있으면 계속 보낼 수 있어요.</p></div></section><footer>DOTTIBU STUDIO　·　도티부<a href="#">위로 ↑</a></footer></main>
+<script>
+for(const row of ['444444444','443444444','431144443','441114433','441001111','431011122','331111112','311111111','3111E1111','3111e1110','310011141','331111111','333111111','443330000','444311121','444311221','333344444','333333344'])
+for(const c of row+[...row].reverse().join('')){const i=document.createElement('i');i.style.background=['#ff655d','#ff992f','#ffdd57','#42d9ba','#7397ff'][c]||(c==='E'?'radial-gradient(circle at 38% 34%,white 15%,#392641 19%)':'#392641');document.querySelector('aside').append(i)}
+</script></html>
